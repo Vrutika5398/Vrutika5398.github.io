@@ -1,5 +1,8 @@
 /***** GENERAL STYLING *****/
 /* Body */
+html {
+  scroll-behavior: smooth;
+}
 body {
     margin: 0%;
     font-family: Open Sans, Arial, sans-serif !important;
@@ -97,12 +100,49 @@ img:hover {
 /* Styling for footer element */
 footer {
     padding: 2%;
-    background: rgba(0, 0, 0, 0.5);
+    background: #131414;
 }
 
-#Contact{
+/* #Contact{
     padding-top: 30px;
     padding-bottom: 50px;
+} */
+
+.form-container {
+  max-width: 49vw;
+  padding: 10px 20px;
+  background-color: #1a1a1a;
+}
+
+.Pop_Up_Button {
+    background-color: #C49B66;
+    color: white;
+    font-weight: bold;
+    padding: 16px 20px;
+    border: none;
+    cursor: pointer;
+    opacity: 0.8;
+    position: fixed;
+    bottom: 23px;
+    right: 28px;
+    width: 280px;
+}
+
+/* The popup form - hidden by default */
+.form-popup {
+  display: none;
+  position: fixed;
+  bottom: .5vw;
+  right: 15px;
+  border: 1px solid #C49B66;
+  z-index: 9;
+}
+
+/* Add styles to the form container */
+.Contact {
+  max-width: 300px;
+  padding: 10px;
+  background-color: white;
 }
 /***** END OF GENERAL STYLING *****/
 
@@ -122,8 +162,8 @@ footer {
     z-index: 1; 
     padding-left: 100px;
     padding-right: 100px;
-    /* -webkit-animation: moveNav 5s; 
-    animation: moveNav 5s; */
+    -webkit-animation: moveNav 5s; 
+    animation: moveNav 5s;
 }
 
 /* moveNav animation effect for moving the nav bar in from the left of the screen */
@@ -143,8 +183,8 @@ footer {
     font-size: 20px; 
     text-align: center;
     position: relative; 
-    /* -webkit-animation: moveNavText 5.75s; 
-    animation: moveNavText 5.75s; */
+    -webkit-animation: moveNavText 5.75s; 
+    animation: moveNavText 5.75s;
 }
 
 /* moveNavText animation effect for moving the navbar text from above the view to the navbar */
@@ -197,8 +237,8 @@ footer {
     width: 100%;
     padding: 100px 20px;
     position: relative; 
-    /* -webkit-animation: moveVideoText 5.75s;
-    animation: moveVideoText 5.75s; */
+    -webkit-animation: moveVideoText 5.75s;
+    animation: moveVideoText 5.75s;
 }
 
 /* This animation effect causes the overlay video text to move up from the bottom of the page upon page load */
@@ -300,7 +340,7 @@ input[type=text]:hover, textarea:hover {
 }
 
 /* Submit button */
-input[type=submit] {
+input[type=submit],.cancel {
     background-color: #C49B66;
     color: white;
     font-weight: bold;
@@ -311,6 +351,11 @@ input[type=submit] {
     display: block; 
     margin-left: auto;
     margin-right: auto;
+    width: 100%;
+}
+
+.cancel{
+    margin-top: 5px;
 }
 
 /* Hover effect for submit button */
@@ -320,3 +365,73 @@ input[type=submit]:hover {
 }
 
 /***** END OF CONTACT FORM STYLING *****/
+
+#slideshow{
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Slideshow container */
+.slideshow-container {
+  max-width: 1000px;
+  position: relative;
+  margin: auto;
+}
+
+/* Hide the images by default */
+.mySlides {
+  display: none;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
